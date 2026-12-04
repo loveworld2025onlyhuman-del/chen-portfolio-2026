@@ -1,5 +1,16 @@
 'use strict';
 const PROJECTS = {
+  oursChat: {
+    title: 'Ours Chat 多人線上聊天室',
+    summary: 'Python 與 AI 應用課程的小組專案，結合網頁介面與 Flask-SocketIO，實作多人即時訊息互動。',
+    problem: '希望讓多位使用者在瀏覽器中即時收發訊息，理解前端介面與後端連線、訊息轉發的合作方式。',
+    role: '小組分工：陳晢豪負責後端 Server 邏輯、WebSocket 連線處理與資料轉發架構（50%）；邱冠傑負責前端 HTML、CSS 與 JavaScript 互動（50%）。',
+    decisions: ['以 Socket.IO 事件處理加入、離線、群聊、私訊與已讀回報。', '以連線識別碼維護線上使用者，將清單更新廣播給前端。', '作品集保留原作介面與 Demo 入口，以介紹頁說明我的後端分工。'],
+    limits: '線上 Demo 的訊息功能依賴外部後端服務。公開程式以記憶體維護線上名單，尚未查見資料庫持久化實作；AI 聊天機器人在簡報中列為未來擴充。此為小組作品，不將前端視覺設計列為個人獨立成果。',
+    sample: '<img class="case-project-image" src="assets/projects/ours-chat-preview.png" alt="Ours Chat 原報告中的首頁畫面"><p>原成果報告截圖。前端由組員設計，我負責後端連線與訊息轉發。</p>',
+    target: 'projects/ours-chat/index.html', action: '查看聊天室作品介紹',
+    kind: 'Python 與 AI 應用 · 小組課程專案', newTab: true,
+  },
   typhoon: {
     title: '風嶼 WIND ISLAND',
     summary: '透過侵台典型路徑、測站資訊、垂直剖面與風雨威脅度，探索颱風和台灣地形的關係。',

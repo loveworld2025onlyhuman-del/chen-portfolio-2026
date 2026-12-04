@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Ours Chat 多人線上聊天室｜陳晢豪作品集</title>
+  <meta name="description" content="Python 與 AI 應用小組專案 Ours Chat：陳晢豪負責後端 Server、WebSocket 連線處理與資料轉發，查看原作畫面、分工及 Demo。">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="project.css">
+</head>
+<body>
+<a class="skip" href="#main">跳至內容</a>
+<header><a href="../../index.html#works">陳晢豪 / 作品集</a><a href="../../index.html#contact">與我聯繫</a></header>
+<main id="main">
+  <section class="intro">
+    <p class="eyebrow">PYTHON / REAL-TIME COMMUNICATION</p>
+    <h1>Ours Chat<br>多人線上聊天室</h1>
+    <p class="lead">讓每一句對話，即時抵達。</p>
+    <p>Python 與 AI 應用課程的小組專案。使用者透過瀏覽器加入聊天室，由 Python 後端接收連線與訊息，再將訊息送到對應的使用者。</p>
+    <div class="tags"><span>Python</span><span>Flask-SocketIO</span><span>HTML / CSS / JavaScript</span><span>小組專案</span></div>
+    <div class="actions"><a class="button" href="https://axjer.github.io/ours_chat/ours%20chat/login/index.html" target="_blank" rel="noopener">開啟原作 Demo</a><a class="button secondary" href="https://github.com/Axjer/ours_chat/tree/main/ours%20chat" target="_blank" rel="noopener">查看原始碼</a></div>
+    <p class="note">開啟 Demo 後，依原作頁面的登入流程操作。即時訊息依賴外部後端服務，連線狀態請以 Demo 畫面為準。</p>
+  </section>
+  <figure><a href="../../assets/projects/ours-chat-preview.png" target="_blank" rel="noopener"><img src="../../assets/projects/ours-chat-preview.png" width="1515" height="756" alt="Ours Chat 原成果報告中的首頁畫面，左側功能與好友列表，右側為聊天區"></a><figcaption>原成果報告中的首頁截圖，保留原作配色與比例。前端介面由邱冠傑負責。</figcaption></figure>
+  <section>
+    <p class="eyebrow">MY CONTRIBUTION</p><h2>我負責的，是對話背後的連線。</h2>
+    <p>依小組報告與簡報的分工記載，我負責後端 Server 邏輯、WebSocket 連線處理及資料轉發架構，比例為 50%。</p>
+    <div class="team"><article><h3>陳晢豪 / 後端 50%</h3><p>處理使用者加入與離線、維護線上名單，接收前端事件並轉發群聊、私訊及已讀回報。</p></article><article><h3>邱冠傑 / 前端 50%</h3><p>負責 HTML、CSS 介面與 JavaScript 互動，將登入、好友列表、群組、個人檔案與背景切換整合成使用流程。</p></article></div>
+  </section>
+  <section><p class="eyebrow">MESSAGES & EVENTS</p><h2>把連線、訊息與畫面串在一起。</h2>
+    <ol class="flow"><li><span>建立連線</span><p>前端以 Socket.IO 連到後端，送出暱稱與加入事件。</p></li><li><span>後端處理</span><p>伺服器以連線識別碼維護線上使用者；群聊廣播，私訊送往對應連線。</p></li><li><span>即時更新</span><p>前端收到事件後更新訊息與名單，使用者不必重新整理頁面。</p></li></ol>
+  </section>
+  <section><p class="eyebrow">FEATURES</p><h2>從群聊到私訊，保持即時回應。</h2>
+    <div class="features"><article><h3>群聊與線上名單</h3><p>處理加入、離開與群聊訊息，將名單及系統事件同步給連線中的使用者。</p></article><article><h3>私訊與已讀事件</h3><p>依目標名稱找出連線，轉發私訊，並將讀取事件回報給發訊者。</p></article><article><h3>介面與偏好</h3><p>原作提供好友、群組、暱稱修改及背景切換；前端視覺與互動由組員負責。</p></article></div>
+  </section>
+  <section class="scope"><p class="eyebrow">SCOPE & NEXT STEPS</p><h2>目前的範圍，與下一步。</h2>
+    <p>目前公開原始碼可確認 Flask-SocketIO 的連線、線上名單與訊息轉發；線上名單儲存在伺服器記憶體中。這是課程展示，暱稱不等於正式帳號驗證。</p>
+    <p>成果報告心得提到資料庫整合；目前連結中的公開程式未見對應的持久化實作，因此本頁不將歷史對話保存列為已驗證功能。AI 聊天機器人則在簡報中列為未來擴充。</p>
+    <p>原作 Demo 與後端由小組原專案維護。本作品集提供介紹與入口，保留原專案檔案。</p>
+  </section>
+</main>
+<footer><span>陳晢豪 · Python 與 AI 應用小組專案</span><a href="../../index.html#works">返回作品集</a></footer>
+</body></html>

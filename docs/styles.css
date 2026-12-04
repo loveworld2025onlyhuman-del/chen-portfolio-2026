@@ -87,3 +87,11 @@ body[data-theme=dark]{color-scheme:dark;--canvas:#090d14;--surface:#111a27;--ink
 #works .section-footnote{text-align:center;margin:20px auto 0;padding:0;border:0;font-size:14px;line-height:1.8;text-wrap:pretty}
 @media(max-width:1100px){.lab-extras{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;padding:24px}.lab-extras .theme-demo{padding-left:24px}.progress-experience{grid-template-columns:96px minmax(0,1fr);gap:16px}.progress-ring{width:96px!important;height:96px!important}}
 @media(max-width:767px){.featured-media{width:100%}.featured-caption{padding:12px 0}.carousel-controls{gap:6px}.lab-extras{grid-template-columns:1fr;gap:24px;padding:22px}.lab-extras .theme-demo{border-left:0;border-top:1px solid var(--line);padding:24px 0 0;gap:16px}.progress-experience{grid-template-columns:1fr;gap:14px}.progress-ring{width:112px!important;height:112px!important}#works .section-footnote{font-size:14px;margin-top:18px}.timeline .copy-clause{display:inline;text-wrap:pretty}}
+
+/* Third course project keeps the ordered two-column reading flow. */
+.course-project[data-category=python]{grid-column:1/-1}
+.course-project[data-category=python] .work-open{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}
+.chat-screenshot{background:#14213a}
+.course-project[data-category=python] .work-caption{flex-direction:column;justify-content:center;gap:16px}
+.carousel-controls{flex-wrap:wrap}
+@media(max-width:767px){.course-project[data-category=python] .work-open{display:block}.carousel-controls{gap:5px}.carousel-controls button{min-width:32px;padding-inline:5px}#featured-play{min-width:76px}.carousel-dots{gap:3px}}

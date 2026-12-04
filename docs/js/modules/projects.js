@@ -11,7 +11,7 @@ function initProjects() {
     });
     cards.forEach(card => { card.hidden = category !== 'all' && card.dataset.category !== category; });
     const count = cards.filter(card => !card.hidden).length;
-    document.querySelector('#filter-status').textContent = `顯示 ${count} 件${category === 'all' ? '全部作品' : category === 'interaction' ? '互動設計作品' : category === 'java' ? 'Java 程式作品' : '介面設計作品'}`;
+    document.querySelector('#filter-status').textContent = `顯示 ${count} 件${category === 'all' ? '全部作品' : category === 'interaction' ? '互動設計作品' : category === 'java' ? 'Java 程式作品' : category === 'python' ? 'Python 專案作品' : '介面設計作品'}`;
   }));
   const dialog = document.querySelector('#project-dialog');
   document.querySelectorAll('[data-project]').forEach(button => button.addEventListener('click', () => {
