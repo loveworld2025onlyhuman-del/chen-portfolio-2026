@@ -7,11 +7,11 @@ function initTheme() {
     document.querySelector('#theme-label').textContent = dark ? '切換淺色' : '切換深色';
   };
   let saved = null;
-  try { saved = localStorage.getItem('chen-portfolio-theme'); } catch { /* Storage may be disabled. */ }
-  apply(saved === 'dark');
+  try { saved = localStorage.getItem('chen-portfolio-ordered-theme'); } catch { /* Storage may be disabled. */ }
+  apply(saved !== 'light');
   button.addEventListener('click', () => {
     const dark = document.body.dataset.theme !== 'dark';
     apply(dark);
-    try { localStorage.setItem('chen-portfolio-theme', dark ? 'dark' : 'light'); } catch { /* The current session still works. */ }
+    try { localStorage.setItem('chen-portfolio-ordered-theme', dark ? 'dark' : 'light'); } catch { /* The current session still works. */ }
   });
 }

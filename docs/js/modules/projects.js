@@ -1,7 +1,7 @@
 'use strict';
 function initProjects() {
   const filters = [...document.querySelectorAll('[data-filter]')];
-  const cards = [...document.querySelectorAll('.work-card')];
+  const cards = [...document.querySelectorAll('#works .work-card')];
   filters.forEach(button => button.addEventListener('click', () => {
     const category = button.dataset.filter;
     filters.forEach(filter => {
