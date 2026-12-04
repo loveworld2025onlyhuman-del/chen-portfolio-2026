@@ -1,12 +1,35 @@
 'use strict';
 const PROJECTS = {
+  typhoon: {
+    title: '風嶼 WIND ISLAND',
+    summary: '把環流、地形與降雨的關係，轉化為可拖曳、可切換圖層的颱風互動工作台。',
+    problem: '課本中的環流與地形降雨較抽象，希望透過台灣情境，讓讀者觀察颱風接近、通過與遠離時的變化。',
+    role: '個人課程作品，整合純 SVG 示意圖、時間軸、圖層切換、CSS 透視及 Web Audio 合成音效；原作使用 AI 協助生成與測試。',
+    decisions: ['拖曳時間軸時暫停播放，讓情境與風雨示意值同步。', '以純向量地圖與原生動畫呈現，並提供降雨水氣、路徑及視角切換。', '保留原作的審查報告與程式碼解析，方便深入閱讀。'],
+    limits: '這是教學情境模擬，不是即時氣象預報；風雨數值沒有觀測依據。3D 為 CSS 透視示意，不是精確地形模型。原作 94 分為條件式自評，並非教師成績。',
+    sample: '<img class="case-project-image" src="assets/projects/typhoon-preview.png" alt="風嶼颱風互動工作台實際畫面：時間軸、台灣示意圖及情境控制"><p>原作畫面。開啟互動作品即可實際操作。</p>',
+    target: 'projects/typhoon/index.html', action: '開啟颱風互動作品',
+    kind: '互動網頁課程作品', newTab: true,
+  },
+  equipment: {
+    title: '校園設備借還系統',
+    summary: '以 Java Swing 製作的桌面管理程式，將設備建檔、借出、歸還與歷史查詢串成完整流程。',
+    problem: '器材借還若只靠口頭或分散紀錄，容易無法確認設備是否可借，以及先前由誰借用。',
+    role: 'Java 物件導向課程作品，將設備、借用事件、管理規則、XML 保存與 Swing 視窗分工整合。',
+    decisions: ['以唯一設備編號代表每件實體設備，借用事件另建紀錄。', '由未歸還紀錄推算設備狀態，避免同一件設備重複借出。', '新增、借出與歸還成功後保存 XML，並保留前一版備份。'],
+    limits: 'Java 桌面作品需下載至電腦執行，網頁提供實際畫面與文件；不是網頁版管理系統。此版為單機課程作品，沒有登入、真實學籍驗證或多人同步。截圖使用虛構測試資料。',
+    sample: '<img class="case-project-image" src="assets/projects/equipment-preview.png" alt="Java Swing 設備總覽實際畫面：設備清單、借還狀態及統計"><p>原作桌面程式實際畫面。可查看專案介紹、報告與下載入口。</p>',
+    target: 'projects/equipment/index.html', action: '查看 Java 作品與下載',
+    kind: 'Java 桌面課程作品', newTab: true,
+  },
+
   gallery: {
     title: '專案沉浸展間',
     summary: '從一張作品卡片，走進設計背後的問題、角色與決策。這個展間本身，就是本次課程的案例。',
     problem: '作品集若只有靜態截圖，訪客很難理解實際解決的問題，也不容易確認哪些部分可以操作。',
     role: '依期中提案規劃作品分類、卡片資訊與案例閱讀順序，整合原生 dialog 與篩選行為；AI 協助程式實作與除錯。',
     decisions: ['用分類按鈕協助聚焦，並以 aria-pressed 表達選取狀態。', '每個案例採「問題、角色、設計決策、實作與限制」的固定結構。', '關閉視窗後回到原本卡片，保留瀏覽脈絡。'],
-    limits: '使用原生 <dialog> 提供模態視窗、鍵盤 Esc 與焦點範圍；篩選只切換本頁三個案例，不連接資料庫。所有案例均屬本次課程，未宣稱外部客戶成果。',
+    limits: '使用原生 <dialog> 提供模態視窗、鍵盤 Esc 與焦點範圍；篩選切換本頁的課程作品與網站模組，不連接資料庫。此案例屬本次作品集網站模組，未宣稱外部客戶成果。',
     sample: '<div class="sample-tabs"><span>全部作品</span><span>互動設計</span><span>介面設計</span></div><div class="sample-flow"><span>篩選作品</span><i></i><span>開啟案例</span><i></i><span>深入了解</span></div><p>此為閱讀動線示意；分類與案例視窗已可在作品區實際操作。</p>',
     target: '#works', action: '回到作品展間',
   },
