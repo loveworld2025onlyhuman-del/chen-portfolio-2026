@@ -9,3 +9,6 @@ initTheme();
 initContact();
 initTimeline();
 initCodePreview();
+
+initFeaturedCarousel();
+initProgressFeedback();
