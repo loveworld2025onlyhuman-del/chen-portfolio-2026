@@ -7,7 +7,7 @@
 ## 作品內容
 
 - 作品展間：兩件既有課程作品，加上三個作品集網站模組；分類篩選、原生 dialog 與焦點回復。
-- [風嶼颱風互動作品](https://loveworld2025onlyhuman-del.github.io/chen-portfolio-2026/projects/typhoon/)：保留原作完整互動、審查與程式解析。
+- [風嶼颱風互動作品](https://loveworld2025onlyhuman-del.github.io/Typhoon-updates/)：以正式新版為入口，包含典型路徑、測站、垂直剖面與風雨威脅度。
 - [Java 校園設備借還系統](https://loveworld2025onlyhuman-del.github.io/chen-portfolio-2026/projects/equipment/)：實際畫面、原報告、原始碼與完整 Windows 作品下載。
 - 原生動效實驗室：四種 easing、播放時間、重播與重設、參數同步程式碼。
 - 動態製作時間軸：四階段歷程、捲動進場及閱讀進度。
@@ -51,3 +51,7 @@ python -m http.server 8080 --directory docs
 ## 2026.12.04 新增作品
 
 本次僅更新期末作品集的展示內容。颱風原作檔案以副本原樣納入，Java 程式與原報告不修改；已繳交期中 PDF 維持原檔。Java 完整 Windows 包透過 GitHub Release 提供。
+
+### 颱風展示版本修正
+
+桌面作業包的 index.html 為 18,027 bytes；使用者指定的 Typhoon-updates 正式版為 50,385 bytes。作品入口與預覽圖已改用正式版，`docs/projects/typhoon/` 同步保留 GitHub 版本 b115bb4d75195566a51757fb3bcbde3b211b2276 的原樣副本。原始桌面作業、期中提案及 Java 作品未改動。

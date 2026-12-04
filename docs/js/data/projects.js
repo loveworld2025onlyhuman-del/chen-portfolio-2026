@@ -2,13 +2,13 @@
 const PROJECTS = {
   typhoon: {
     title: '風嶼 WIND ISLAND',
-    summary: '把環流、地形與降雨的關係，轉化為可拖曳、可切換圖層的颱風互動工作台。',
+    summary: '透過侵台典型路徑、測站資訊、垂直剖面與風雨威脅度，探索颱風和台灣地形的關係。',
     problem: '課本中的環流與地形降雨較抽象，希望透過台灣情境，讓讀者觀察颱風接近、通過與遠離時的變化。',
     role: '個人課程作品，整合純 SVG 示意圖、時間軸、圖層切換、CSS 透視及 Web Audio 合成音效；原作使用 AI 協助生成與測試。',
-    decisions: ['拖曳時間軸時暫停播放，讓情境與風雨示意值同步。', '以純向量地圖與原生動畫呈現，並提供降雨水氣、路徑及視角切換。', '保留原作的審查報告與程式碼解析，方便深入閱讀。'],
+    decisions: ['提供六種侵台典型路徑、區域風雨威脅度與測站資訊，觀察不同情境。', '以時間軸、播放倍速、2D／3D 視角與東西垂直剖面，呈現地形與環流的關係。', '直接連到 Typhoon-updates 正式作品，預覽圖與本地副本依同一版更新。'],
     limits: '這是教學情境模擬，不是即時氣象預報；風雨數值沒有觀測依據。3D 為 CSS 透視示意，不是精確地形模型。原作 94 分為條件式自評，並非教師成績。',
-    sample: '<img class="case-project-image" src="assets/projects/typhoon-preview.png" alt="風嶼颱風互動工作台實際畫面：時間軸、台灣示意圖及情境控制"><p>原作畫面。開啟互動作品即可實際操作。</p>',
-    target: 'projects/typhoon/index.html', action: '開啟颱風互動作品',
+    sample: '<img class="case-project-image" src="assets/projects/typhoon-current.jpg" alt="風嶼新版實際畫面：侵台典型路徑、地形工作台及區域風雨威脅度"><p>Typhoon-updates 正式作品畫面。開啟作品即可操作路徑、測站與剖面。</p>',
+    target: 'https://loveworld2025onlyhuman-del.github.io/Typhoon-updates/', action: '開啟颱風互動作品',
     kind: '互動網頁課程作品', newTab: true,
   },
   equipment: {
