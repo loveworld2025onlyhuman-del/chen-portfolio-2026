@@ -12,7 +12,7 @@
 
 - 作品展間：兩件既有課程作品，加上三個作品集網站模組；分類篩選、原生 dialog 與焦點回復。
 - [風嶼颱風互動作品](https://loveworld2025onlyhuman-del.github.io/Typhoon-updates/)：以正式新版為入口，包含典型路徑、測站、垂直剖面與風雨威脅度。
-- [Java 校園設備借還系統](https://loveworld2025onlyhuman-del.github.io/chen-portfolio-2026/projects/equipment/)：實際畫面、原報告、原始碼與完整 Windows 作品下載。
+- [閱境 LibraryFlow｜圖書館外賓管理](https://loveworld2025onlyhuman-del.github.io/chen-portfolio-2026/projects/equipment/)：線上展示、Java 作業包與報告。
 - 原生動效實驗室：四種 easing、播放時間、重播與重設、參數同步程式碼。
 - 動態製作時間軸：四階段歷程、捲動進場及閱讀進度。
 - 課程履歷：保留原有一頁 PDF 預覽與下載，版本 2026.12.03。
