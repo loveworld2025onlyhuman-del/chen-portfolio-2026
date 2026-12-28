@@ -17,19 +17,19 @@ function newVisitorNumber(){
     throw Error('今日來賓編號已用完');
 }
 const avatarStyle = v => v.avatar || ({DEMO001:1, DEMO002:5, DEMO003:7, DEMO090:10}[v.id] || 2);
-const portrait = (variant,mini=false) => '<span class="portrait portrait-'+Number(variant)+(mini?' portrait-mini':'')+'" aria-hidden="true"><i></i><b></b><em></em></span>';
+const portrait = (variant,mini=false) => {
+    const i=Math.min(20,Math.max(1,Number(variant)||1))-1;
+    const x=[139,372,604,837,1070][i%5], y=[115,312,507,703][Math.floor(i/5)];
+    return '<span class="portrait'+(mini?' portrait-mini':'')+'" style="--portrait-x:'+((x-79)/1049*100)+'%;--portrait-y:'+((y-79)/659*100)+'%" aria-hidden="true"></span>';
+};
 function avatarPicker(current){
     return '<fieldset class="avatar-picker"><legend>選擇頭像</legend><div>'+
-        Array.from({length:10},(_,i)=>'<label><input type="radio" name="avatar" value="'+(i+1)+'" '+(i+1===current?'checked':'')+'><span>'+portrait(i+1)+'<span>款式 '+(i+1)+'</span></span></label>').join('')+'</div></fieldset>';
+        Array.from({length:20},(_,i)=>'<label><input type="radio" name="avatar" value="'+(i+1)+'" '+(i+1===current?'checked':'')+'><span>'+portrait(i+1)+'<span>'+(i+1)+'</span></span></label>').join('')+'</div></fieldset>';
 }
 function visitorPicker(){
     return '<div class="visitor-picker"><label class="field">選擇來賓<select id="quick-visitor"><option value="">請選擇</option>'+
         state.visitors.map(v=>'<option value="'+esc(v.id)+'" '+(v.id===selected?'selected':'')+'>'+esc(v.name)+'｜'+esc(visitorNumber(v.id))+'</option>').join('')+
         '</select></label><button class="secondary" id="quick-register">新增來賓</button></div>';
-}
-function recordNumber(id){
-    const m=/^RULE-(\d+)$/.exec(id);
-    return m?'違規 '+m[1]:id==='DEMO-REVIEW-LOAN'?'複核案例':/^BOOK-\d+$/.test(id)?'借閱 '+id.slice(5):'—';
 }
 function openAvatar(id){
     const v=state.visitors.find(row=>row.id===id);
@@ -82,8 +82,8 @@ function creditDesk(){
         '<h3>積分與複核紀錄</h3>'+table(['時間','對應借閱','分數異動','原因'],[...credits].reverse().map(e=>[esc(fmt(e.at)),esc(state.loans.find(r=>r.id===e.loanId)?.title || '—'),(e.delta>0?'+':'')+e.delta,esc(e.reason)])))+'</section>';
 }
 function loans(){return creditDesk();}
-function violations(){return pageTop('違規與權限','所有違規解除後，才可恢復入館。','<button class="primary" id="violate">登記違規</button>')+`<section class="card">${table(['違規編號','來賓','違規原因','狀態','操作'],[...state.violations].reverse().map(r=>[esc(recordNumber(r.id)),esc(name(r.visitorId)),esc(r.reason),`<span class="pill ${r.resolved?'green':'red'}">${r.resolved?'已解除':'暫停入館'}</span>`,r.resolved?'已完成':button('確認解除','resolve',r.visitorId,r.id)]))}</section>`;}
-function reports(){const rows=state.visits.filter(r=>(!$('#fromdate')?.value||r.entered.slice(0,10)>=$('#fromdate').value));const groups={};state.visits.forEach(r=>{const key=state.visitors.find(v=>v.id===r.visitorId)?.purpose||'其他';groups[key]=(groups[key]||0)+1;});return pageTop('統計與稽核','','<button class="secondary" id="export">匯出篩選後 CSV</button>')+`<div class="grid"><section class="card"><h2>入離館紀錄</h2><div class="searchrow"><input type="date" id="datefilter" aria-label="篩選入館日期"><button class="secondary" id="applydate">篩選日期</button><button class="secondary" id="cleardate">全部日期</button></div><div id="reporttable">${table(['來賓','狀態','入館時間','離館／停留','操作'],visitRows([...state.visits].reverse()))}</div></section><section class="card"><h2>來訪事由分布</h2><p class="muted">累計入館人次，重複來訪會分別計算。</p><div class="chart">${Object.entries(groups).map(([k,n])=>`<div class="chartline"><span>${esc(k)}</span><div class="bar"><span style="width:${n/Math.max(1,state.visits.length)*100}%"></span></div><b>${n}</b></div>`).join('')||'<p class="muted">尚無紀錄</p>'}</div></section></div><section class="card" style="margin-top:22px"><h2>成功操作稽核</h2>${table(['時間','操作','證件編號'],[...state.audits].reverse().map(r=>[esc(fmt(r.at)),esc(({register:'建檔',enter:'入館',exit:'離館',borrow:'借閱',return:'歸還',violate:'違規',resolve:'解除'})[r.action]||r.action),esc(visitorNumber(r.detail))]))}</section>`;}
+function violations(){return pageTop('違規與權限','所有違規解除後，才可恢復入館。','<button class="primary" id="violate">登記違規</button>')+`<section class="card">${table(['來賓','違規原因','狀態','操作'],[...state.violations].reverse().map(r=>[esc(name(r.visitorId)),esc(r.reason),`<span class="pill ${r.resolved?'green':'red'}">${r.resolved?'已解除':'暫停入館'}</span>`,r.resolved?'已完成':button('確認解除','resolve',r.visitorId,r.id)]))}</section>`;}
+function reports(){return pageTop('統計與稽核','','<button class="secondary" id="export">匯出篩選後 CSV</button>')+`<section class="card"><h2>入離館紀錄</h2><div class="searchrow"><input type="date" id="datefilter" aria-label="篩選入館日期"><button class="secondary" id="applydate">篩選日期</button><button class="secondary" id="cleardate">全部日期</button></div><div id="reporttable">${table(['來賓','狀態','入館時間','離館／停留','操作'],visitRows([...state.visits].reverse()))}</div></section><section class="card" style="margin-top:22px"><h2>成功操作稽核</h2>${table(['時間','操作','證件編號'],[...state.audits].reverse().map(r=>[esc(fmt(r.at)),esc(({register:'建檔',enter:'入館',exit:'離館',borrow:'借閱',return:'歸還',violate:'違規',resolve:'解除'})[r.action]||r.action),esc(visitorNumber(r.detail))]))}</section>`;}
 function project(){
     return pageTop('系統介紹','圖書館外賓入離館與借閱管理')+
     '<div class="grid"><section class="card"><h2>服務功能</h2>'+

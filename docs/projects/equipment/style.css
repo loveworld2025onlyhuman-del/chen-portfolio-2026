@@ -2,22 +2,7 @@
 .visitor-picker{display:flex;align-items:end;gap:12px;margin:0 0 18px}
 .visitor-picker label{flex:1;margin:0}.visitor-picker select{display:block;margin-top:8px}
 .visitor-picker button{white-space:nowrap}
-.portrait{--ink:#126a78;--face:#29a5ae;--back:#e5f7f8;position:relative;display:inline-block;flex:none;width:60px;aspect-ratio:1;overflow:hidden;border:2px solid var(--face);border-radius:50%;background:var(--back);vertical-align:middle;color:var(--ink)}
-.portrait::before,.portrait::after,.portrait i,.portrait b,.portrait em{position:absolute;display:block;content:""}
-.portrait::before{width:78%;height:43%;left:11%;bottom:-13%;border-radius:50% 50% 0 0;background:var(--face)}
-.portrait::after{left:42%;width:16%;top:56%;height:21%;border-radius:0 0 30% 30%;background:var(--face)}
-.portrait i{left:25%;width:50%;height:52%;top:15%;background:var(--ink);border-radius:50% 49% 38% 37%}
-.portrait b{left:31%;width:38%;height:39%;top:28%;background:var(--face);border-radius:45% 45% 51% 51%}
-.portrait em{left:26%;width:48%;height:18%;top:16%;background:var(--ink);border-radius:52% 50% 30% 12%;transform:rotate(-10deg)}
-.portrait-2 i{height:62%;border-radius:52% 52% 65% 24%}.portrait-2 em{left:17%;top:42%;width:15%;height:37%;transform:rotate(19deg)}
-.portrait-3 em{clip-path:polygon(0 40%,12% 0,24% 40%,43% 2%,61% 30%,88% 0,100% 52%,87% 100%,0 100%)}
-.portrait-4 i{left:19%;width:62%;height:58%;border-radius:55% 55% 35% 32%}.portrait-4 em{transform:rotate(-24deg)}
-.portrait-5 em{left:30%;top:41%;width:40%;height:12%;transform:none;border:2px solid var(--ink);background:transparent;border-radius:45%;box-shadow:inset 0 0 0 1px var(--ink)}
-.portrait-6 i{top:21%}.portrait-6 em{left:41%;top:7%;width:22%;height:22%;border-radius:50%}
-.portrait-7 em{left:32%;width:36%;top:53%;height:15%;border-radius:12% 12% 55% 55%;transform:none}
-.portrait-8 i{left:17%;width:66%;height:59%;outline:4px dotted var(--ink)}.portrait-8 em{left:30%;width:42%;transform:rotate(9deg)}
-.portrait-9 em{left:22%;width:57%;height:16%;transform:rotate(13deg);border-radius:66% 25% 22% 17%}
-.portrait-10 i{left:19%;width:62%;height:58%}.portrait-10 em{left:15%;width:64%;top:22%;height:9%;border-radius:55% 45% 12% 12%}
+.portrait{position:relative;display:inline-block;flex:none;width:60px;aspect-ratio:1;vertical-align:middle;background:#fff url("portraits.jpg") no-repeat var(--portrait-x) var(--portrait-y)/763.92% 517.09%}
 .portrait-mini{width:34px}.portrait-row{display:inline-flex;align-items:center;gap:8px}
 .avatar-picker{margin:18px 0 0;border:1px solid var(--line);border-radius:9px;padding:10px}
 .avatar-picker>div{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
@@ -26,5 +11,5 @@
 .avatar-picker label>span{display:grid;justify-items:center;gap:4px;padding:4px 2px;border:2px solid transparent;border-radius:8px}
 .avatar-picker label>input:checked+span{border-color:#167d8b;background:#e6f5f5}
 .avatar-picker label>input:focus-visible+span{outline:2px solid #2455c3}
-.avatar-picker .portrait{width:min(100%,48px)}
+.avatar-picker .portrait{width:min(100%,64px)}
 @media(max-width:520px){.visitor-picker{align-items:stretch;flex-direction:column;gap:8px}}
