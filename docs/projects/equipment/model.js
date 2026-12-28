@@ -25,9 +25,17 @@ function sweep(s, now=new Date().toISOString()) {
     }
     return s;
 }
+const sampleNumbers = {DEMO001:'20261228001',DEMO002:'20261228002',DEMO003:'20261228003',DEMO090:'20261228004'};
+function nextVisitorNumber(state, date=new Date()) {
+    const prefix=day(date).replaceAll('-','');
+    const ids=[...Object.values(sampleNumbers), ...state.visitors.map(v=>v.id)];
+    const last=ids.reduce((max,id)=>/^\d{11}$/.test(id)&&id.startsWith(prefix)?Math.max(max,Number(id.slice(8))):max,0);
+    if(last>=999)throw Error('今日來賓編號已用完');
+    return prefix+String(last+1).padStart(3,'0');
+}
 function seed(){const n=Date.now();return {visitors:[{id:'DEMO001',name:'林小閱',unit:'校外研究者',purpose:'學術研究',blocked:false},{id:'DEMO002',name:'陳書宇',unit:'社區讀者',purpose:'閱覽',blocked:false},{id:'DEMO003',name:'王知行',unit:'訪問學者',purpose:'查找資料',blocked:true}],visits:[{token:'PASS-101',visitorId:'DEMO001',entered:new Date(n-10800000).toISOString(),exited:null}],loans:[{id:'BOOK-102',visitorId:'DEMO001',title:'Java 物件導向入門',borrowed:new Date(n-172800000).toISOString(),returned:null}],violations:[{id:'RULE-103',visitorId:'DEMO003',reason:'未遵守閱覽區安靜規範',resolved:false}],audits:[],sequence:103};}
-function command(state,p){const s=JSON.parse(JSON.stringify(state)),id=(p.id||'').trim().toUpperCase(),v=s.visitors.find(v=>v.id===id),now=new Date().toISOString();const req=k=>{const x=(p[k]||'').trim();if(!x||x.length>120)throw Error('欄位未填或超過120字：'+k);return x;};let msg; sweep(s,now); const avatar=()=>{const n=Number(p.avatar??1);if(!Number.isInteger(n)||n<1||n>20)throw Error("請選擇頭像");return n;};
-if(p.action==='register'){if(!/^(DEMO\d{3,8}|\d{11}|[A-Z][12]\d{8})$/.test(id))throw Error('請使用系統產生的來賓編號');if(v)throw Error('證件已建檔，請直接查詢入館');s.visitors.push({id,name:req('name'),unit:req('unit'),purpose:req('purpose'),blocked:false,avatar:avatar()});msg='來賓建檔完成';}
+function command(state,p){const s=JSON.parse(JSON.stringify(state)),id=p.action==='register'&&!p.id?nextVisitorNumber(s):(p.id||'').trim().toUpperCase(),v=s.visitors.find(v=>v.id===id),now=new Date().toISOString();const req=k=>{const x=(p[k]||'').trim();if(!x||x.length>120)throw Error('欄位未填或超過120字：'+k);return x;};let msg; sweep(s,now); const avatar=()=>{const n=Number(p.avatar??1);if(!Number.isInteger(n)||n<1||n>20)throw Error("請選擇頭像");return n;};
+if(p.action==='register'){if(!/^(DEMO\d{3,8}|\d{11}|[A-Z][12]\d{8})$/.test(id))throw Error('請使用系統產生的來賓編號');if(v)throw Error('證件已建檔，請直接查詢入館');s.visitors.push({id,name:req('name'),unit:req('unit'),purpose:'',blocked:false,avatar:avatar()});msg='來賓建檔完成，編號 '+id;}
 else{if(!v)throw Error('查無來賓，請先建檔');switch(p.action){
 case 'avatar':v.avatar=avatar();msg='已更新頭像';break;
 case 'enter':if(s.visits.some(r=>r.visitorId===id&&!r.exited))throw Error('此來賓已在館內，不能重複入館');if(v.blocked)throw Error('此來賓有未解除違規，暫停入館');if(s.visits.filter(r=>!r.exited).length>=6)throw Error('閱覽區已達容量，請稍候再試');{const token='PASS-'+(++s.sequence);s.visits.push({token,visitorId:id,entered:now,exited:null});msg='入館成功，臨時通行證 '+token;}break;
@@ -98,5 +106,5 @@ case 'violate':s.violations.push({id:'RULE-'+(++s.sequence),visitorId:id,reason:
 case 'resolve':{const r=s.violations.find(r=>r.id===p.record&&r.visitorId===id&&!r.resolved);if(!r)throw Error('查無待處理違規紀錄');r.resolved=true;v.blocked=s.violations.some(r=>r.visitorId===id&&!r.resolved);msg='違規已解除';}break;
 default:throw Error('未知操作');}}
 s.audits.push({at:now,action:p.action,detail:id});return {state:s,message:msg};}
-global.LibraryModel={seed,command,sweep,score,limit,due,day,plus};
+global.LibraryModel={seed,command,sweep,score,limit,due,day,plus,nextVisitorNumber,sampleNumbers};
 })(typeof window==='undefined'?globalThis:window);
