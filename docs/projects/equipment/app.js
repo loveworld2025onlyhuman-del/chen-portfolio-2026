@@ -57,6 +57,36 @@ function overview(){const n=active().length,entries=state.visits.filter(r=>today
 `<div class="grid"><section class="card"><div class="cardhead"><h2>在館動態</h2><span class="badge">${n} 位館內來賓</span></div>${table(['來賓','狀態','入館時間','停留提示','操作'],visitRows(active()))}</section><section class="card"><h2>服務提醒</h2>${active().filter(overdue).map(r=>`<div class="notice">${esc(name(r.visitorId))} 已停留超過 2 小時，請確認是否續留。</div>`).join('')||'<p class="muted">目前沒有逾時提醒。</p>'}<div class="listitem"><b>臨時通行證</b>入館後核發文字憑證，離館後立即失效。可於服務台驗證。</div><div class="listitem"><b>資料與權限</b>展示容量 6 人；借閱資格與門禁為模擬規則。</div></section></div>`;}
 function desk(){let v=state.visitors.find(v=>v.id===selected),r=active().find(r=>r.visitorId===selected);return pageTop('入離館服務','輸入來賓編號查詢。',`<button class="primary" id="register">新增來賓</button>`)+`<div class="grid"><section class="card"><h2>查詢來賓</h2>${visitorPicker()}<form id="lookup" class="searchrow"><label class="sr" for="lookupid" hidden>證件編號</label><input id="lookupid" placeholder="輸入來賓編號" value="${esc(state.visitors.some(v=>v.id===selected)?visitorNumber(selected):selected)}" maxlength="120" required><button class="primary">查詢</button></form>${v?`<div class="profile">${portrait(avatarStyle(v))}<div><h2>${esc(v.name)}</h2><span class="muted">${esc(visitorNumber(v.id))} · ${esc(v.unit)}</span></div>${button("更換頭像","avatarform",v.id)}</div><p>來訪事由：${esc(v.purpose)}</p><p><span class="pill ${v.blocked?'red':r?'green':''}">${v.blocked?'暫停入館':r?'目前在館':'可辦理入館'}</span></p><div class="actions">${button('辦理離館','exit',v.id,'','secondary')}${button('核發通行證並入館','enter',v.id,'','primary')}</div>${r?`<div class="meter"><b>臨時通行證 ${esc(r.token)}</b><p class="muted">${esc(fmt(r.entered))} 起有效，簽退即失效。僅模擬閱覽區通行。</p></div>`:''}`:'<div class="empty">查無來賓，請新增建檔。</div>'}</section><section class="card"><h2>通行證驗證</h2><p class="muted">輸入通行證編號，查詢是否有效。</p><form id="passform" class="searchrow"><input id="pass" aria-label="通行證編號" placeholder="例如 PASS-101" required><button class="secondary">驗證</button></form><div id="passresult" aria-live="polite"></div><div class="notice">離館或停權後，通行證失效。</div><h3>櫃台流程</h3><div class="steps"><div class="step">首次到訪請先建檔</div><div class="step">再次來訪依證件編號查詢</div><div class="step">檢查違規、重複入館與容量</div><div class="step">離館回收憑證，保留歷史紀錄</div></div></section></div>`;}
 function visitors(){const rows=state.visitors.filter(v=>(v.name+visitorNumber(v.id)+v.id+v.unit).toLowerCase().includes(filter.toLowerCase()));return pageTop('來賓檔案','','<button class="primary" id="register">新增來賓</button>')+`<section class="card"><form id="searchform" class="searchrow"><input id="search" value="${esc(filter)}" aria-label="搜尋來賓" placeholder="搜尋姓名、證件或所屬單位"><button class="secondary">搜尋</button></form>${table(['姓名／證件','所屬單位','來訪事由','歷次到訪','入館資格','操作'],rows.map(v=>['<span class="portrait-row">'+portrait(avatarStyle(v),true)+esc(v.name)+'</span>'+`<small>${esc(visitorNumber(v.id))}</small>`,esc(v.unit),esc(v.purpose),state.visits.filter(r=>r.visitorId===v.id).length,`<span class="pill ${v.blocked?'red':'green'}">${v.blocked?'暫停入館':'正常'}</span>`,button('服務台','select',v.id)+' '+button('更換頭像','avatarform',v.id)]))}</section>`;}
+function visitorTasks({rows,reservations,credits,points}) {
+    const today=LibraryModel.day(new Date());
+    const items=[];
+    if(points===0){
+        const trigger=[...credits].reverse().find(e=>e.kind==='late'&&e.delta<0);
+        const index=rows.findIndex(r=>r.id===trigger?.loanId);
+        items.push(['待館員複核',index>=0?rows[index].title:'查看積分異動',index>=0?'loan-'+index:'credit-history']);
+    }
+    rows.forEach((row,index)=>{
+        if(row.returned)return;
+        const due=LibraryModel.due(row);
+        if(due<=today)items.push([due===today?'今日到期':'已逾期',row.title,'loan-'+index]);
+    });
+    if(points>0)reservations.forEach((row,index)=>{
+        items.push(['預約待取',row.title,'reservation-'+index]);
+    });
+    if(!items.length)return '';
+    return '<section class="visitor-tasks" aria-label="來賓待辦"><h3>來賓待辦</h3><ul>'+
+        items.map(([status,title,target])=>'<li><button type="button" class="secondary" data-task-target="'+target+'"><strong>'+esc(status)+'</strong><span>'+esc(title)+'</span></button></li>').join('')+
+        '</ul></section>';
+}
+function focusTask(target) {
+    const cell=document.getElementById(target);
+    if(!cell)return;
+    const row=cell.closest('tr') || cell;
+    document.querySelector('.task-highlight')?.classList.remove('task-highlight');
+    row.classList.add('task-highlight');
+    cell.focus({preventScroll:true});
+    cell.scrollIntoView({block:'center'});
+}
 function creditDesk(){
     const id=selected, v=state.visitors.find(r=>r.id===id);
     const points=LibraryModel.score(state,id), ceiling=LibraryModel.limit(points);
@@ -72,18 +102,18 @@ function creditDesk(){
         '<section class="card">'+visitorPicker()+'<form class="searchrow" id="credit-lookup"><input id="credit-id" aria-label="證件編號" value="'+esc(v?visitorNumber(id):id)+'" placeholder="來賓編號" required><button class="primary">查詢</button></form>'+
         (!v?'<p>查無來賓</p>':'<div class="profile">'+portrait(avatarStyle(v))+'<h2>'+esc(v.name)+'</h2>'+button('更換頭像','avatarform',id)+'</div><p>信用 '+points+' 分　已用 '+used+'／'+ceiling+' 本　剩餘 '+Math.max(0,ceiling-used)+' 本</p>'+
         (!points?'<p class="notice">待館員複核。可歸還或取消預約。</p>'+button('複核結案','restoreform',id):'')+
-        (points>0&&used<ceiling?controls:'')+
-        '<h3>借閱紀錄</h3>'+table(['書名','應還日','歸還日','操作'],rows.map(r=>{
+        (points>0&&used<ceiling?controls:'')+visitorTasks({rows,reservations,credits,points})+
+        '<h3>借閱紀錄</h3>'+table(['書名','應還日','歸還日','操作'],rows.map((r,index)=>{
             const reason=unavailable(r);
             const actions=r.returned?'已歸還':(reason?esc(reason)+' ':button('續借','renew',id,r.id)+' ')+button('歸還','return',id,r.id);
-            return [esc(r.title),esc(LibraryModel.due(r)),r.returned?esc(fmt(r.returned)):'尚未歸還',actions+(late(r)&&!corrected(r)?' '+button('更正歸還','correctform',id,r.id):'')];
+            return ['<span id="loan-'+index+'" tabindex="-1">'+esc(r.title)+'</span>',esc(LibraryModel.due(r)),r.returned?esc(fmt(r.returned)):'尚未歸還',actions+(late(r)&&!corrected(r)?' '+button('更正歸還','correctform',id,r.id):'')];
         }))+
-        '<h3>有效預約</h3>'+table(['書名','操作'],reservations.map(r=>[esc(r.title),(points?button('取書','pickup',id,r.id)+' ':'')+button('取消預約','cancel',id,r.id)]))+
-        '<h3>積分與複核紀錄</h3>'+table(['時間','對應借閱','分數異動','原因'],[...credits].reverse().map(e=>[esc(fmt(e.at)),esc(state.loans.find(r=>r.id===e.loanId)?.title || '—'),(e.delta>0?'+':'')+e.delta,esc(e.reason)])))+'</section>';
+        '<h3>有效預約</h3>'+table(['書名','操作'],reservations.map((r,index)=>['<span id="reservation-'+index+'" tabindex="-1">'+esc(r.title)+'</span>',(points?button('取書','pickup',id,r.id)+' ':'')+button('取消預約','cancel',id,r.id)]))+
+        '<h3 id="credit-history" tabindex="-1">積分與複核紀錄</h3>'+table(['時間','對應借閱','分數異動','原因'],[...credits].reverse().map(e=>[esc(fmt(e.at)),esc(state.loans.find(r=>r.id===e.loanId)?.title || '—'),(e.delta>0?'+':'')+e.delta,esc(e.reason)])))+'</section>';
 }
 function loans(){return creditDesk();}
 function violations(){return pageTop('違規與權限','所有違規解除後，才可恢復入館。','<button class="primary" id="violate">登記違規</button>')+`<section class="card">${table(['來賓','違規原因','狀態','操作'],[...state.violations].reverse().map(r=>[esc(name(r.visitorId)),esc(r.reason),`<span class="pill ${r.resolved?'green':'red'}">${r.resolved?'已解除':'暫停入館'}</span>`,r.resolved?'已完成':button('確認解除','resolve',r.visitorId,r.id)]))}</section>`;}
-function reports(){return pageTop('統計與稽核','','<button class="secondary" id="export">匯出篩選後 CSV</button>')+`<section class="card"><h2>入離館紀錄</h2><div class="searchrow"><input type="date" id="datefilter" aria-label="篩選入館日期"><button class="secondary" id="applydate">篩選日期</button><button class="secondary" id="cleardate">全部日期</button></div><div id="reporttable">${table(['來賓','狀態','入館時間','離館／停留','操作'],visitRows([...state.visits].reverse()))}</div></section><section class="card" style="margin-top:22px"><h2>成功操作稽核</h2>${table(['時間','操作','證件編號'],[...state.audits].reverse().map(r=>[esc(fmt(r.at)),esc(({register:'建檔',enter:'入館',exit:'離館',borrow:'借閱',return:'歸還',violate:'違規',resolve:'解除'})[r.action]||r.action),esc(visitorNumber(r.detail))]))}</section>`;}
+function reports(){return pageTop('入離館紀錄','','<button class="secondary" id="export">匯出篩選後 CSV</button>')+`<section class="card"><div class="searchrow"><input type="date" id="datefilter" aria-label="篩選入館日期"><button class="secondary" id="applydate">篩選日期</button><button class="secondary" id="cleardate">全部日期</button></div><div id="reporttable">${table(['來賓','狀態','入館時間','離館／停留','操作'],visitRows([...state.visits].reverse()))}</div></section><details class="card operations-history"><summary>操作紀錄</summary>${table(['時間','操作','證件編號'],[...state.audits].reverse().map(r=>[esc(fmt(r.at)),esc(({register:'建檔',enter:'入館',exit:'離館',borrow:'借閱',return:'歸還',violate:'登記違規',resolve:'解除違規',renew:'續借',reserve:'預約',pickup:'取書',cancel:'取消預約',correct:'更正歸還',restore:'複核結案',avatar:'更新頭像',reviewDemo:'載入案例'})[r.action]||r.action),esc(visitorNumber(r.detail))]))}</details>`;}
 function project(){
     return pageTop('系統介紹','圖書館外賓入離館與借閱管理')+
     '<div class="grid"><section class="card"><h2>服務功能</h2>'+
@@ -93,7 +123,7 @@ function project(){
        ['借閱櫃台','辦理借出、續借、歸還與預約取書'],
        ['借閱積分','查看額度、逾期扣分與積分異動'],
        ['館員複核','查核 0 分案件、更正歸還紀錄與結案'],
-       ['統計與稽核','查詢入離館紀錄並匯出報表']
+       ['入離館紀錄','查詢入離館紀錄並匯出報表']
     ])+
     '<div class="actions"><a class="secondary" href="report.html">系統文件</a><a class="secondary" href="Java_source.zip" download>下載本機操作版</a></div></section>'+
     '<section class="card"><h2>使用方式</h2><div class="listitem"><b>線上試用</b>可直接操作，資料儲存在目前瀏覽器。</div>'+
@@ -125,6 +155,7 @@ function openCreditForm(action,id,record){
     $('#editor').showModal();
 }
 function bind(){
+document.querySelectorAll('[data-task-target]').forEach(control=>{control.onclick=()=>focusTask(control.dataset.taskTarget);});
 if($('#quick-visitor'))$('#quick-visitor').onchange=e=>{if(e.target.value){selected=e.target.value;render();}};
 if($('#quick-register'))$('#quick-register').onclick=()=>openForm('register');
 if($('#credit-lookup'))$('#credit-lookup').onsubmit=e=>{e.preventDefault();selected=resolveVisitor($('#credit-id').value);render();};

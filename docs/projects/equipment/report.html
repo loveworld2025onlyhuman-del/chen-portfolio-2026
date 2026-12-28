@@ -15,6 +15,8 @@
 6. 0 分顯示待館員複核，暫停新增借閱和預約。可辦理歸還或取消預約。複核區同時顯示借閱及積分紀錄。確認漏登可填實際歸還日和理由，更正扣分並保留原事件。扣分正確且逾期書已處理時，可填理由結案並恢復 60 分。
 7. 預約取書以櫃台模擬確認為準。未包含完整館藏庫存、正式館員帳號或館方政策串接。
 
+櫃台待辦會依所選來賓顯示今日到期、逾期、預約待取與待複核。點選待辦可定位對應紀錄。入離館紀錄支援日期篩選及匯出，操作紀錄預設收合。
+
 三、Java 設計
 Models 定義 Visitor、Visit、Loan、Reservation、Credit 等資料。ArrayRepository 使用陣列管理資料。LibraryState 組合各紀錄。LibraryService 負責驗證與操作。CreditPolicy 集中積分、逾期與額度。AdmissionPolicy 負責入館規則。FileStorage 保存狀態。
 Java 本機使用 JAR 與網頁介面。GitHub Pages 提供規則對應的瀏覽器展示，資料各自保存。
