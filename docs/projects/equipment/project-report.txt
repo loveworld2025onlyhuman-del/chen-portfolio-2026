@@ -1,4 +1,4 @@
-閱境 LibraryFlow｜Java 物件導向期末專案文件
+與書有約｜Java 物件導向期末專案文件
 
 一、目標
 面向圖書館外賓櫃台，整合證件查詢、入離館、通行證、借還、續借、預約、積分及館員複核。以虛構資料展示。外賓借閱資格與門禁是課程模擬。
@@ -16,6 +16,5 @@
 Models 定義 Visitor、Visit、Loan、Reservation、Credit 等資料。ArrayRepository 使用陣列管理資料。LibraryState 組合各紀錄。LibraryService 負責驗證與操作。CreditPolicy 集中積分、逾期與額度。AdmissionPolicy 負責入館規則。FileStorage 保存狀態。
 Java 本機使用 JAR 與網頁介面。GitHub Pages 提供規則對應的瀏覽器展示，資料各自保存。
 
-四、展示與繳交
-使用 Windows 完整包的 java\start.bat 啟動正式版。開啟借閱櫃台以 DEMO001 展示續借，以 DEMO002 展示預約轉借出。點「載入複核案例」可展示 0 分及更正。
-在 Teams 分享畫面，展示 3–5 分鐘。報告完依課程頁上傳專案 ZIP 與本文件。若檔案過大，依課程說明用雲端分享。
+四、操作方式
+使用 Windows 完整包的啟動檔開啟本機系統。使用 GitHub 操作版時，可直接在瀏覽器試用。
