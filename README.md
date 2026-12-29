@@ -1,61 +1,127 @@
 # 陳晢豪｜互動式個人作品集
 
-## 黑藍閱讀順序整理
+多媒體網頁設計期末實作，以期中提案為基礎，提供三件代表作品、案例閱讀、原生動效、動態製作歷程、履歷與聯絡入口。
 
-預設使用黑底、藍色重點、白字。閱讀順序為代表作品、網站互動模組與實驗室、製作歷程、履歷及聯絡。作品篩選只控制兩件代表作品，三個網站模組獨立呈現。保留原提案的案例詳情、動態歷程、原生動效與履歷下載，以及教師要求的主要聯絡入口。參考 MakerLog 的內容分層原則，版面、文字、素材與案例均依本專案設計，未複製同學的作品內容。
+- [公開網站](https://loveworld2025onlyhuman-del.github.io/chen-portfolio-2026/)
+- [期末專案說明書 PDF](docs/submission/project-report.pdf)
+- [系統拓樸圖 SVG](documentation/topology.svg)
 
-2026 多媒體網頁設計期末實作，以期中提案為基礎完成的個人作品集。
+## 1. 作業規格與展示順序
 
-**網站：** https://loveworld2025onlyhuman-del.github.io/chen-portfolio-2026/
+依最新作業照片：現場 Live Demo 共 5 分鐘，4 分鐘說明、1 分鐘問答；直接操作公開網址，展示響應式互動與原生動態。另需技術架構與合規答辯，以及可上傳的專案說明書。上傳資料包含部署流程、完整 README、系統拓樸圖、部署指令與常見排錯 FAQ。照片標示截止時間為 2027/01/03 23:59。
 
-## 作品內容
+建議 Demo：首頁與主要聯絡入口 → 作品篩選／案例 → 動效播放／進度 → 製作歷程 → 手機版 → 履歷。問答時間保留給教師，不安排額外操作。實際講述時間仍須本人計時排練。
 
-- 作品展間：兩件既有課程作品，加上三個作品集網站模組；分類篩選、原生 dialog 與焦點回復。
-- [風嶼颱風互動作品](https://loveworld2025onlyhuman-del.github.io/Typhoon-updates/)：以正式新版為入口，包含典型路徑、測站、垂直剖面與風雨威脅度。
-- [與書有約｜圖書館外賓管理](https://loveworld2025onlyhuman-del.github.io/chen-portfolio-2026/projects/equipment/)：線上展示、Java 作業包與報告。
-- 原生動效實驗室：四種 easing、播放時間、重播與重設、參數同步程式碼。
-- 動態製作時間軸：四階段歷程、捲動進場及閱讀進度。
-- 課程履歷：保留原有一頁 PDF 預覽與下載，版本 2026.12.03。
-- 聯絡入口：首頁與導覽以「與我聯繫」作為主要行動呼籲。
-- 響應式設計、明暗主題、進度滑桿與減少動態偏好。
+## 2. 作品、角色與範圍
 
-依教師建議，資料與功能拆成獨立檔案，以利維護。
+| 代表作品 | 技術與內容 | 範圍 |
+| --- | --- | --- |
+| [風嶼 WIND ISLAND](https://loveworld2025onlyhuman-del.github.io/Typhoon-updates/) | SVG、JavaScript、時間軸與地形情境 | 教學模擬，數值不是即時氣象預報；原作自評不是教師成績 |
+| [與書有約｜圖書館外賓管理](https://loveworld2025onlyhuman-del.github.io/chen-portfolio-2026/projects/equipment/) | Java 物件導向課程專題，外賓建檔、入離館、借閱與違規管理 | 線上展示使用虛構資料及瀏覽器儲存，另提供 Java 原始碼 |
+| [Ours Chat](https://loveworld2025onlyhuman-del.github.io/chen-portfolio-2026/projects/ours-chat/) | Python、Flask-SocketIO | 小組作品：陳晢豪後端連線與資料轉發 50%；邱冠傑前端 50%；外部 Demo 後端獨立維護 |
 
-## 本機開啟
+三個網站模組（展間、動效、響應式案例）與三件代表作品分開呈現。作品分類不隱藏網站模組。Ours Chat 的 AI 聊天機器人屬未來擴充，不列為已完成功能。
 
-直接開啟 `docs/index.html`，或使用靜態伺服器：
+## 3. 技術架構與系統拓樸
 
-```sh
-python -m http.server 8080 --directory docs
+主站是 HTML、CSS、原生 JavaScript 靜態網站，不需 npm 建置，也沒有主站資料庫或寄信 API。
+
+```mermaid
+flowchart TD
+  A[維護者修改 README 與 docs] --> B[GitHub main 分支]
+  B --> C[GitHub Pages 建置與發布 /docs]
+  C --> D[訪客瀏覽器 HTTPS]
+  D --> E[HTML CSS JS 圖片 履歷 PDF]
+  E --> F[分類 dialog 動效 歷程 輪播]
+  F --> G[localStorage 主題偏好]
+  E --> H[外部風嶼作品]
+  E --> I[圖書館展示與 Java 下載]
+  E --> J[Ours Chat 原作與外部後端]
+  E --> K[mailto 裝置郵件程式]
 ```
 
-瀏覽 [本機網站](http://localhost:8080)。網站不需安裝 npm 套件。
+![系統拓樸圖](documentation/topology.svg)
 
-## 原始碼
+主站取得靜態檔案後，互動在瀏覽器內執行。外部聊天室是否能多人收發，取決於它自己的後端服務；GitHub Pages 不執行 Python 或 Java Server。
 
-- `docs/index.html`：網站文字、語意結構與 metadata。
-- `docs/styles.css`：OKLCH 色彩、版面、狀態、主題及減少動態樣式。
-- `docs/app.js`：模組初始化。
-- `docs/js/data/profile.js`：聯絡資料。
-- `docs/js/data/projects.js`：案例資料。
-- `docs/js/modules/`：導覽、作品、視窗、動效、主題、聯絡、時間軸與程式碼展示。
-- `docs/assets/`：履歷 PDF、預覽圖片與圖示。
-- `make_resume.py`：重新產生 PDF，需 reportlab 及 Windows 微軟正黑體。
+## 4. 原始碼與模組責任
 
-## 驗證與範圍
+| 路徑 | 責任 |
+| --- | --- |
+| `docs/index.html` | 語意結構、內容、metadata 與腳本載入順序 |
+| `docs/styles.css` | 黑藍視覺、OKLCH 色彩、Grid/Flex、clamp 字階與斷點 |
+| `docs/app.js` | 各功能模組初始化 |
+| `docs/js/data/` | 作品與聯絡資料 |
+| `docs/js/modules/projects.js` | 作品分類、案例內容與連結 |
+| `dialogs.js`、`navigation.js` | 原生 dialog、Esc、焦點回復與手機導覽 |
+| `motion.js`、`code-preview.js` | requestAnimationFrame、節奏曲線、重設及技術說明 |
+| `showcase.js` | 輪播、自動播放暫停與進度圓環 |
+| `theme.js`、`timeline.js`、`contact.js` | 主題偏好、歷程進度、郵件連結與複製 |
+| `docs/assets/` | 預覽圖片、圖示與履歷 PDF |
+| `docs/projects/` | 既有作品副本或介紹／展示頁 |
 
-已檢查 1440px、1024px、390px 版面及主要互動，JavaScript 語法檢查通過。減少動態、重設、ARIA 進度與範例程式碼同步另以隔離測試確認。尚未完成真人同儕計時測試或完整無障礙稽核。
+## 5. 本機啟動與檢查指令
 
-兩件既有課程作品與三個作品集網站模組分別標示；時間軸仍為作品集的製作流程。製作使用 AI 協助程式實作、除錯及文件整理。寄信按鈕呼叫裝置郵件程式，網站本身沒有寄信後端。
+先安裝 Git 與 Python 3，以下命令在終端機執行；不需 pip 或 npm 安裝主站套件。
 
-## GitHub Pages
+```sh
+git clone https://github.com/loveworld2025onlyhuman-del/chen-portfolio-2026.git
+cd chen-portfolio-2026
+python -m http.server 8080 --bind 127.0.0.1 --directory docs
+```
 
-本儲存庫以 `main` 分支的 `/docs` 目錄發布。
+開啟 http://127.0.0.1:8080/ 。Windows 若只有 Python Launcher，可將 `python` 改為 `py -3`；macOS/Linux 可用 `python3`。Ctrl+C 停止預覽。埠號衝突時改為 8081。
 
-## 2026.12.04 新增作品
+有 Node.js 時，可額外檢查語法：
 
-本次僅更新期末作品集的展示內容。颱風原作檔案以副本原樣納入，Java 程式與原報告不修改；已繳交期中 PDF 維持原檔。Java 完整 Windows 包透過 GitHub Release 提供。
+```sh
+node --check docs/app.js
+node --check docs/js/modules/motion.js
+node --check docs/js/modules/projects.js
+node --check docs/js/modules/showcase.js
+```
 
-### 颱風展示版本修正
+## 6. GitHub Pages 部署流程與指令
 
-桌面作業包的 index.html 為 18,027 bytes；使用者指定的 Typhoon-updates 正式版為 50,385 bytes。作品入口與預覽圖已改用正式版，`docs/projects/typhoon/` 同步保留 GitHub 版本 b115bb4d75195566a51757fb3bcbde3b211b2276 的原樣副本。原始桌面作業、期中提案及 Java 作品未改動。
+目前來源為 `main` 分支的 `/docs`。首次設定：儲存庫 Settings → Pages → Build and deployment → Deploy from a branch → main → /docs → Save。維持公開網站，成績公布前保持可用。
+
+修改完成並在本機檢查後，在自己的 clone 中執行：
+
+```sh
+git status
+git add README.md documentation docs
+git diff --cached --stat
+git commit -m "Update final portfolio documentation"
+git push origin main
+```
+
+只在確認暫存區是要發布的檔案後提交；個人講稿不放入公開目錄。到 Actions 檢查 Pages 建置與部署成功，再開公開網址確認內容。不要只以 push 成功判斷網站已部署。若 main 有遠端更新，先整合最新變更、解決衝突並重新檢查，勿 force push。
+
+## 7. 常見排錯 FAQ
+
+| 問題 | 檢查及處理 |
+| --- | --- |
+| 網站 404 | 確認網址含 `/chen-portfolio-2026/`；main:/docs 已設定且 docs/index.html 存在；檢查 Pages 部署結果 |
+| CSS 或圖片消失 | 檢查大小寫與相對路徑；專案網址有子目錄，不把資源路徑寫死成根目錄 `/assets/...` |
+| 更新後還是舊畫面 | 先等部署成功；Ctrl+F5 或加版本查詢參數；確認你看的分支和 Pages 發布來源一致 |
+| Python 指令找不到 | 確認已安裝 Python 3；試用 py -3 或 python3；仍可先直接開 docs/index.html 作備援 |
+| 8080 已被使用 | 改用 8081，網址也一併改成 http://127.0.0.1:8081/ |
+| 動畫沒有位移 | 檢查系統「減少動態」偏好；網站在該模式下直接呈現結果；一般模式需按播放 |
+| 案例或篩選無回應 | 重新整理並等載入完成；查看 Console；確認 data 腳本先於模組、app.js 最後載入 |
+| PDF 沒有內嵌預覽 | 使用下載／新分頁開啟；某些手機瀏覽器不支援 iframe PDF 預覽 |
+| 寄信按鈕沒反應 | 裝置須有預設郵件程式；可改按複製信箱或手動選取，不代表主站寄信服務故障 |
+| Ours Chat 連不上 | 主站只提供原作入口；外部服務可能休眠或不可用。可展示作品介紹與分工，不把靜態 Pages 誤當 Python 後端 |
+| Java 無法在瀏覽器執行 | 線上展示與 Java 程式是不同執行環境；下載 Java 原始碼後依該作品說明在本機建置 |
+| 手機內容太擠 | 用 390px 與真實手機重查，確保沒有水平捲動；檢查最新 CSS 及 viewport metadata |
+
+## 8. 測試、合規與限制
+
+檢查重點為分類與案例、Esc 與焦點回復、四種 easing、進度同步、主題、輪播、手機導覽、PDF 與公開連結。過去已做桌面與手機操作檢查；當次檢查證據與範圍見專案說明書，歷史結果不保證所有裝置。
+
+採原生語意標籤、可見焦點、ARIA 狀態、跳至內容與 prefers-reduced-motion。這些是已採取的設計措施，未宣稱取得 WCAG/EAA 認證或完整稽核通過。真人同儕計時目標未當作已完成成績。
+
+AI 協助程式實作、除錯與文件整理；作者負責內容整理、需求、版面取捨與驗證。參考同學 MakerLog 的內容順序概念，未複製其作品內容。既有作品保留分工與限制，未宣稱全部獨立完成。主站不收集訪客表單；主題偏好保存在目前瀏覽器。公開連結的個人資料由作者先前授權公開。圖書館展示採虛構資料；課程展示勿輸入真實證件資料。
+
+## 9. 交付與維護
+
+上傳：專案說明書 PDF 與 README／拓樸圖／部署文件。現場：直接操作公開網站。講稿與問答卡另存個人練習資料，不放在作品集下載區。老師照片說明成績出來後可以下線，本次保持網站上線，不排定自動下架。
